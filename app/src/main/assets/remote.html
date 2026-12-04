@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>TV Cast — пульт</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111318;color:#eee;font:16px system-ui,sans-serif;max-width:520px;margin:auto;padding:10px}
+h1{font-size:20px;margin:6px 0}.row{display:flex;gap:4px;margin:4px 0}
+button{flex:1;padding:14px 0;font-size:19px;border:0;border-radius:10px;background:#262B3A;color:#fff}
+button:active{background:#3D7BFF}input{flex:1;padding:12px;font-size:16px;border-radius:10px;border:1px solid #333;background:#1b1f2a;color:#fff}
+#st{color:#aab;font-size:13px;min-height:34px}#pad{height:220px;border-radius:14px;background:#262B3A;display:flex;touch-action:none;user-select:none}
+#pad .m{flex:5;display:flex;align-items:center;justify-content:center;color:#889}#pad .s{flex:1;background:#333A4E;border-radius:14px;display:flex;align-items:center;justify-content:center}
+input[type=range]{width:100%}small{color:#778}a{color:#7aa2ff}
+</style></head><body>
+<h1>📺 TV Cast</h1>
+<div id="st">…</div>
+<input type="range" id="seek" min="0" max="100" value="0">
+<div class="row"><input id="url" placeholder="Ссылка на фильм / сайт или поиск"><button style="flex:0 0 90px" onclick="openUrl()">На ТВ</button></div>
+<div class="row"><button onclick="c('seek',-60)">-60</button><button onclick="c('seek',-10)">-10</button><button onclick="c('toggle')">⏯</button><button onclick="c('seek',10)">+10</button><button onclick="c('seek',60)">+60</button></div>
+<div class="row"><button onclick="c('stop')">⏹</button><button onclick="c('vol_down')">🔉</button><button onclick="c('mute')">🔇</button><button onclick="c('vol_up')">🔊</button><button onclick="c('fullscreen')">⛶</button></div>
+<div class="row"><button onclick="c('back')">↩</button><button onclick="k('up')">▲</button><button onclick="c('home')">🏠</button></div>
+<div class="row"><button onclick="k('left')">◀</button><button onclick="k('ok')">OK</button><button onclick="k('right')">▶</button></div>
+<div class="row"><button onclick="c('reload')">⟳</button><button onclick="k('down')">▼</button><button onclick="c('cursor')">🖱</button></div>
+<div id="pad"><div class="m" id="pm">Тачпад: водите, тап = клик</div><div class="s" id="ps">⇅</div></div>
+<div class="row"><input id="txt" placeholder="Текст в поле на ТВ"><button style="flex:0 0 70px" onclick="sendText()">Ввод</button><button style="flex:0 0 50px" onclick="c('backspace')">⌫</button><button style="flex:0 0 50px" onclick="c('enter')">⏎</button></div>
+<p><small>Для ПК: перетащите ссылку <a id="bm" href="#">📺 На ТВ</a> на панель закладок — она отправит открытую страницу на телевизор.</small></p>
+<script>
+function post(p,o){return fetch(p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}).catch(function(){});}
+function c(cmd,v){var o={cmd:cmd};if(v!==undefined)o.value=v;return post('/api/cmd',o);}
+function k(v){c('key',v);}
+function openUrl(){var u=document.getElementById('url').value.trim();if(u)post('/api/open',{url:u});}
+function sendText(){var t=document.getElementById('txt');if(t.value){c('text',t.value);t.value='';}}
+document.getElementById('url').onkeydown=function(e){if(e.key==='Enter')openUrl();};
+document.getElementById('txt').onkeydown=function(e){if(e.key==='Enter'){sendText();c('enter');}};
+document.getElementById('bm').href="javascript:void(window.open('http://"+location.host+"/api/open?redirect=1&url='+encodeURIComponent(location.href),'_blank','width=300,height=200'))";
+function fmt(s){s=Math.floor(s||0);var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+(m<10?'0':''):'')+m+':'+(x<10?'0':'')+x;}
+var seek=document.getElementById('seek'),dragging=false;
+seek.oninput=function(){dragging=true;};seek.onchange=function(){dragging=false;c('seekto',Number(seek.value));};
+function poll(){fetch('/api/status').then(function(r){return r.json();}).then(function(s){
+ var m={web:'🌐',player:'🎬'}[s.mode]||'💤 ожидание';var t=s.duration>0?' '+fmt(s.position)+' / '+fmt(s.duration):'';
+ var p=('playing' in s)?(s.playing?' ▶':' ⏸'):'';
+ document.getElementById('st').textContent=m+p+t+'  '+(s.title||s.url||'');
+ if(s.duration>0&&!dragging){seek.max=Math.floor(s.duration);seek.value=Math.floor(s.position);}
+}).catch(function(){document.getElementById('st').textContent='⚠ нет связи с ТВ';});}
+setInterval(poll,1500);poll();
+// тачпад
+var pad=document.getElementById('pad'),lx=0,ly=0,tot=0,t0=0,scr=false,ax=0,ay=0,as=0,busy=false;
+function flush(){if(busy)return;var o=null;
+ if(as){o={cmd:'scroll',dy:as};as=0;}else if(ax||ay){o={cmd:'move',dx:ax,dy:ay};ax=ay=0;}
+ if(!o)return;busy=true;post('/api/cmd',o).then(function(){busy=false;flush();});}
+pad.addEventListener('pointerdown',function(e){lx=e.clientX;ly=e.clientY;tot=0;t0=Date.now();scr=e.target.id==='ps';pad.setPointerCapture(e.pointerId);});
+pad.addEventListener('pointermove',function(e){if(!e.buttons&&e.pointerType==='mouse')return;var dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;tot+=Math.abs(dx)+Math.abs(dy);
+ var r=window.devicePixelRatio||1;if(scr)as+=-dy*r;else{ax+=dx*r;ay+=dy*r;}flush();});
+pad.addEventListener('pointerup',function(){if(!scr&&tot<12&&Date.now()-t0<300)c('click');});
+</script></body></html>

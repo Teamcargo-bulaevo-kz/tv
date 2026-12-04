@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/scroll"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#111318">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="10dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvName"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="ТВ не выбран"
+                android:textColor="#FFFFFF"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnFind"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🔍 Найти ТВ"
+                android:textAllCaps="false" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:maxLines="2"
+            android:paddingTop="4dp"
+            android:text="—"
+            android:textColor="#C8CCD8"
+            android:textSize="13sp" />
+
+        <SeekBar
+            android:id="@+id/seek"
+            android:layout_width="match_parent"
+            android:layout_height="36dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <EditText
+                android:id="@+id/url"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:hint="Ссылка на фильм / сайт или поиск"
+                android:imeOptions="actionGo"
+                android:inputType="textUri"
+                android:singleLine="true"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#707688" />
+
+            <Button
+                android:id="@+id/btnSend"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="📺 На ТВ"
+                android:textAllCaps="false" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button android:id="@+id/btnBrowser" style="@style/Btn" android:text="🌐 Браузер" android:textSize="14sp" />
+            <Button android:id="@+id/btnPaste" style="@style/Btn" android:text="📋 Вставить" android:textSize="14sp" />
+            <Button android:id="@+id/btnHome" style="@style/Btn" android:text="🏠 Главная" android:textSize="14sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button android:id="@+id/btnRw60" style="@style/Btn" android:text="-60" />
+            <Button android:id="@+id/btnRw10" style="@style/Btn" android:text="-10" />
+            <Button android:id="@+id/btnToggle" style="@style/Btn" android:text="⏯" />
+            <Button android:id="@+id/btnFf10" style="@style/Btn" android:text="+10" />
+            <Button android:id="@+id/btnFf60" style="@style/Btn" android:text="+60" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button android:id="@+id/btnStop" style="@style/Btn" android:text="⏹" />
+            <Button android:id="@+id/btnVolDown" style="@style/Btn" android:text="🔉" />
+            <Button android:id="@+id/btnMute" style="@style/Btn" android:text="🔇" />
+            <Button android:id="@+id/btnVolUp" style="@style/Btn" android:text="🔊" />
+            <Button android:id="@+id/btnFull" style="@style/Btn" android:text="⛶" />
+        </LinearLayout>
+
+        <!-- Крестовина -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button android:id="@+id/btnBack" style="@style/Btn" android:text="↩ Назад" android:textSize="14sp" />
+            <Button android:id="@+id/btnUp" style="@style/Btn" android:text="▲" />
+            <Button android:id="@+id/btnSpeed" style="@style/Btn" android:text="1x" android:textSize="14sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button android:id="@+id/btnLeft" style="@style/Btn" android:text="◀" />
+            <Button android:id="@+id/btnOk" style="@style/Btn" android:text="OK" />
+            <Button android:id="@+id/btnRight" style="@style/Btn" android:text="▶" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button android:id="@+id/btnReload" style="@style/Btn" android:text="⟳" />
+            <Button android:id="@+id/btnDown" style="@style/Btn" android:text="▼" />
+            <Button android:id="@+id/btnCursor" style="@style/Btn" android:text="🖱 Пульт ТВ" android:textSize="13sp" />
+        </LinearLayout>
+
+        <kz.teamcargo.tvcast.TouchpadView
+            android:id="@+id/pad"
+            android:layout_width="match_parent"
+            android:layout_height="220dp"
+            android:layout_marginTop="6dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button android:id="@+id/btnZoomOut" style="@style/Btn" android:text="🔍−" />
+            <Button android:id="@+id/btnZoomIn" style="@style/Btn" android:text="🔍+" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <EditText
+                android:id="@+id/text"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:hint="Текст в поле на ТВ (поиск)"
+                android:imeOptions="actionSend"
+                android:inputType="text"
+                android:singleLine="true"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#707688" />
+
+            <Button android:id="@+id/btnText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Ввести" android:textAllCaps="false" />
+            <Button android:id="@+id/btnBksp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="0dp" android:text="⌫" />
+            <Button android:id="@+id/btnEnter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="0dp" android:text="⏎" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="8dp"
+            android:text="Совет: в любом браузере на телефоне нажмите «Поделиться» → «Отправить на ТВ». Кнопки громкости телефона управляют громкостью ТВ."
+            android:textColor="#707688"
+            android:textSize="12sp" />
+    </LinearLayout>
+</ScrollView>
